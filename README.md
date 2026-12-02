@@ -147,3 +147,7 @@ by [Dong Lin Photo](https://donglinphoto.com)
 有問題或建議歡迎開 [Issue](../../issues)
 
 </div>
+
+## 授權
+
+© 2026 Dong Lin Photo，保留所有權利。原始碼公開僅供閱覽，未經書面同意不得複製、修改、散布或商用。詳見 [LICENSE](LICENSE)。
