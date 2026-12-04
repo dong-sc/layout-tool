@@ -3,6 +3,8 @@
 (() => {
   'use strict';
   const mobile = !!document.querySelector('#stage');
+  // 檔名規則：…_YYYY-MM-DD_HHmm，同一天多次輸出不會變成 (1)、(2)。
+  const stamp=()=>{const d=new Date(),p=n=>String(n).padStart(2,'0');return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}_${p(d.getHours())}${p(d.getMinutes())}`;};
   const controlIds = ['preset','cw','ch','igPanels','carouselRatio','margin','gutter','scale','nocrop','keepOrder','bgMode','sigOn','sigText','sigFont','sigPos','sigSize','sigColor','sigOp','qual','dpi'];
   const clone = x => JSON.parse(JSON.stringify(x));
   const clamp = (x,a=0,b=1) => Math.max(a,Math.min(b,x));
@@ -650,7 +652,7 @@
     if(!photos.length||busy)return;if(dialog?.open)dialog.close();busy=true;showOverlay('打包本機專案…',0);
     try {const zip=new JSZip(),state=snapshot();zip.file('project.json',JSON.stringify(state));const manifest=[];
       for(const ph of photos){const path='photos/'+ph.id;zip.file(path,ph.file);manifest.push({id:ph.id,path,name:ph.file.name,type:ph.file.type});}
-      zip.file('photos.json',JSON.stringify(manifest));triggerDownload(await zip.generateAsync({type:'blob'}),'排版專案.dong.zip');
+      zip.file('photos.json',JSON.stringify(manifest));triggerDownload(await zip.generateAsync({type:'blob'}),`排版專案_${stamp()}.dong.zip`);
     }catch(e){alert('專案備份失敗：'+e.message);}finally{busy=false;hideOverlay();updateHistoryButtons();}
   }
   async function importProject(file){
@@ -798,7 +800,7 @@
     try{const zip=new JSZip(),from=settings(),n=igMeta()?.panels||1,total=formats.length*pages.length*n;let done=0;
       for(const format of formats){const st=formatSettings(format);for(let i=0;i<pages.length;i++){const p=scaledPage(pages[i],from,st);
         for(let k=0;k<n;k++){const cv=await paintTile(p,k,{st,panels:n,width:1080,original:true}),blob=await jpegBlob(cv,.9);zip.file(`${format}/組${String(i+1).padStart(2,'0')}-${String(k+1).padStart(2,'0')}.jpg`,blob);cv.width=0;cv.height=0;showOverlay(`產生 ${++done} / ${total} 張`,done/total);await new Promise(r=>setTimeout(r,0));}
-      }}triggerDownload(await zip.generateAsync({type:'blob'}),'排版-多比例.zip');
+      }}triggerDownload(await zip.generateAsync({type:'blob'}),`排版_多比例_${stamp()}.zip`);
     }catch(e){alert('匯出失敗：'+e.message);}finally{busy=false;hideOverlay();updateHistoryButtons();syncFlow();}
   }
   async function formatPreview(format=outputFormats[0],at=0){
