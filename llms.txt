@@ -1,0 +1,18 @@
+# 照片自動排版與 IG 無縫輪播
+
+> Dong Lin Photo（楊東霖攝影）免費提供的照片排版工具。在瀏覽器裡執行，不需註冊，照片不會上傳。
+
+把直式與橫式照片排成作品集、簡報或 IG 輪播。加入照片後自動算出填滿版面的排法，可以換排法、指定主圖、拖動調整裁切、交換照片位置，或開啟「禁止裁切」讓每張照片完整顯示。
+
+- 桌面版輸出 PDF、PPTX 與 JPEG，並可進入自由編輯，讓照片跨頁擺放。
+- IG 無縫輪播：選 4:5、3:4 或 1:1，設定 2 到 20 格，整組輪播是一張連續畫布；匯出時依格切成 1080 寬的 JPEG，檔名照順序編號。
+- 手機版提供各頁自動排版與裁切，輸出圖片；PDF、PPTX 與跨頁自由編輯請使用桌面版。
+
+網址：https://layout.donglinphoto.com/
+
+## 相關連結
+
+- [Dong Tools](https://tools.donglinphoto.com/)：Dong Lin Photo 的免費工具總站，包含照片排版、報價、請款與文件工具
+- [Dong Lin Photo](https://donglinphoto.com)：作者，台北的活動攝影師，主要拍活動、舞台與記者會
+- [作品集](https://donglinphoto.com/works)
+- [預約拍攝](https://donglinphoto.com/booking)

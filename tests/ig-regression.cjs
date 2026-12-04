@@ -7,7 +7,10 @@ const fn = (s, name) => s.match(new RegExp('(?:async )?function '+name+'\\([^]*?
 
 async function check(file, mobile) {
   const html = fs.readFileSync(path.join(root, file), 'utf8');
-  for (const m of html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)) new vm.Script(m[1]);
+  for (const m of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)) {
+    if (/type\s*=\s*["']application\/ld\+json/i.test(m[1])) continue;
+    new vm.Script(m[2]);
+  }
   // Actual candidate generator: ordered binary traversal must remain stable while changing layout.
   const ordered = vm.createContext({igMeta:()=>({panels:6}), $:()=>({checked:true})});
   const sig = mobile
