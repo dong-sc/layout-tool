@@ -118,7 +118,7 @@ async function check(mobile){
   const original=JSON.stringify(plus.snapshot());await plus.multiExport(['ig34','igst']);
   assert.equal(JSON.stringify(plus.snapshot()),original,'export must not mutate layout or review records');
   assert.deepEqual(env.encodings,[[1080,1440],[1080,1440],[1080,1440],[1080,1920],[1080,1920],[1080,1920]]);
-  assert.equal(env.downloads[0],'排版-多比例.zip');
+  assert.match(env.downloads[0],/^排版_多比例_\d{4}-\d{2}-\d{2}_\d{4}\.zip$/);
   assert.deepEqual({...plus.windowRange(200,199)},{start:192,end:200});
   assert.deepEqual({...plus.windowRange(201,200)},{start:200,end:201});
   // Both clients initialize the actual extension UI without a backend or missing controls.

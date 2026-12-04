@@ -62,9 +62,9 @@ async function check(file, mobile) {
     const ctx=vm.createContext(context);
     if(mobile){
       const code=html.match(/\$\('#exportBtn'\)\.onclick = async \(\) => \{[^]*?\n\};/)[0];
-      vm.runInContext(code+'\n'+fn(html,'deliverFiles'),ctx);await Promise.all([context.$('#exportBtn').onclick(),context.$('#exportBtn').onclick()]);
+      vm.runInContext(code+'\n'+fn(html,'deliverFiles')+'\n'+(html.includes('function exportStamp')?fn(html,'exportStamp'):''),ctx);await Promise.all([context.$('#exportBtn').onclick(),context.$('#exportBtn').onclick()]);
     }else{
-      vm.runInContext(fn(html,'doExport'),ctx);await Promise.all([ctx.doExport('jpeg'),ctx.doExport('jpeg')]);
+      vm.runInContext(fn(html,'doExport')+'\n'+(html.includes('function exportStamp')?fn(html,'exportStamp'):''),ctx);await Promise.all([ctx.doExport('jpeg'),ctx.doExport('jpeg')]);
     }
     assert.equal(records.length,n);
     assert.ok(records.every(([w,h])=>w===1080 && h===height));

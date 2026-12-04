@@ -2027,7 +2027,7 @@ async function doExport(kind){
         if(reserve)doc.addImage(reserve,'PNG',0,0,st.w,st.h);
         if(sigPng) doc.addImage(sigPng, 'PNG', 0, 0, st.w, st.h);
       }
-      doc.save('作品集.pdf');
+      doc.save(`作品集_${exportStamp()}.pdf`);
     } else if(kind === 'pptx'){
       const MMI = 25.4;
       const pptx = new PptxGenJS();
@@ -2047,7 +2047,7 @@ async function doExport(kind){
         if(reserve)slide.addImage({data:reserve,x:0,y:0,w:st.w/MMI,h:st.h/MMI});
         if(sigPng2) slide.addImage({data:sigPng2, x:0, y:0, w:st.w/MMI, h:st.h/MMI});
       }
-      await pptx.writeFile({fileName:'作品集.pptx'});
+      await pptx.writeFile({fileName:`作品集_${exportStamp()}.pptx`});
     } else { /* jpeg */
       const files = [];
       for(let i=0; i<pages.length; i++){
@@ -2090,11 +2090,16 @@ async function doExport(kind){
         const zip = new JSZip();
         files.forEach(f => zip.file(f.name, f.blob));
         const zblob = await zip.generateAsync({type:'blob'});
-        triggerDownload(zblob, '作品集-JPEG.zip');
+        triggerDownload(zblob, `排版_JPEG_${exportStamp()}.zip`);
       }
     }
   } catch(e){ alert('匯出失敗：' + e.message); }
   finally { exportBusy = false; hideOverlay(); }
+}
+// 檔名規則：作品集_YYYY-MM-DD_HHmm，同一天多次輸出不會變成 (1)、(2)。
+function exportStamp(d = new Date()){
+  const p = (n) => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}_${p(d.getHours())}${p(d.getMinutes())}`;
 }
 function triggerDownload(blob, name){
   const a = document.createElement('a');

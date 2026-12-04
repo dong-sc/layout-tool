@@ -1569,7 +1569,7 @@ async function deliverFiles(files){
     files.forEach(f => zip.file(f.name, f));
     const zblob = await zip.generateAsync({type:'blob'});
     hideOverlay();
-    triggerDownload(zblob, '排版.zip');
+    triggerDownload(zblob, `排版_JPEG_${exportStamp()}.zip`);
   }
 }
 /* true = 已處理（分享完成或使用者關掉）；false = 改用下載 */
@@ -1585,6 +1585,11 @@ function askToShare(files){
     $('#mask').onclick = () => done(true);
     openSheet('#saveSheet');
   });
+}
+// 檔名規則：作品集_YYYY-MM-DD_HHmm，同一天多次輸出不會變成 (1)、(2)。
+function exportStamp(d = new Date()){
+  const p = (n) => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}_${p(d.getHours())}${p(d.getMinutes())}`;
 }
 function triggerDownload(blob, name){
   const a = document.createElement('a');
